@@ -1,0 +1,58 @@
+name: Update manifests
+
+on:
+  schedule:
+    - cron: '17 */4 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency: update-manifests
+
+jobs:
+  update:
+    if: github.ref == format('refs/heads/{0}', github.event.repository.default_branch)
+    runs-on: windows-latest
+    timeout-minutes: 15
+    steps:
+      - name: Check out bucket
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      - name: Check out Scoop
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          repository: ScoopInstaller/Scoop
+          ref: fdd8f6a77e42e9650a53b0a6f033b92f263e6dc5
+          path: .scoop
+          persist-credentials: false
+
+      - name: Update all manifests
+        shell: pwsh
+        env:
+          SCOOP: ${{ runner.temp }}/scoop
+        run: ./.scoop/bin/checkver.ps1 -App '*' -Dir ./bucket -Update -ThrowError
+
+      - name: Publish changed manifests
+        shell: bash
+        run: |
+          mapfile -d '' -t manifests < <(git diff --name-only -z --diff-filter=M -- 'bucket/*.json')
+          count=${#manifests[@]}
+          if (( count == 0 )); then
+            echo 'No manifest changes.'
+            exit 0
+          fi
+
+          packages=("${manifests[@]##*/}")
+          packages=("${packages[@]%.json}")
+          printf -v summary '%s, ' "${packages[@]:0:3}"
+          summary=${summary%, }
+          if (( count > 3 )); then
+            summary+=" (+$((count - 3)) more)"
+          fi
+          printf -v body -- '- %s\n' "${packages[@]}"
+
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git commit -m "chore(bucket): update $summary" -m "$body" -- "${manifests[@]}"
+          git push origin HEAD
