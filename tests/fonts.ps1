@@ -56,8 +56,19 @@ function Test-Package($Definition) {
                 ($_.FileSystemRights -band [Security.AccessControl.FileSystemRights]::ReadAndExecute) -eq [Security.AccessControl.FileSystemRights]::ReadAndExecute })) "Missing inherited access: $sid."
         }
     }
+    # A pre-existing, registered copy may be held open without delete sharing.
+    # The first Scoop install must record it without renaming it or taking over other files.
+    Remove-Item -LiteralPath "$folder/.scoop-fonts"
+    $locked = [IO.File]::Open($face, 'Open', 'Read', 'Read')
+    try {
+        Invoke-FontHook install
+        Assert ((Get-Content -LiteralPath "$folder/.scoop-fonts") -contains "$family-Regular.ttf") 'Identical locked font not adopted.'
+        Assert ($key.GetValue($value) -eq $face) 'Adoption changed the existing registration.'
+        [IO.File]::WriteAllText("$source/$family-Regular.ttf", 'two')
+        Assert-Fails { Invoke-FontHook install } "${family}-Regular.ttf.*in use"
+        Assert ([IO.File]::ReadAllText($face) -eq 'one') 'Locked, different font was replaced.'
+    } finally { $locked.Dispose() }
     [IO.File]::WriteAllText("$folder/Unrelated.ttf", 'unmanaged')
-    [IO.File]::WriteAllText("$source/$family-Regular.ttf", 'two')
     [IO.File]::Delete("$source/$family-Removed.ttf")
     [IO.File]::WriteAllText("$source/$family-New.otf", 'new style')
     $handle = [IO.File]::Open($face, 'Open', 'Read', 'Read, Delete')
@@ -75,6 +86,8 @@ function Test-Package($Definition) {
     # A failed copy in the last archive also rolls back earlier families.
     [IO.File]::WriteAllText("$source/$family-Regular.ttf", 'three')
     $last = $families[-1]
+    # A different size forces a copy even when the source cannot be opened for hashing.
+    [IO.File]::WriteAllText("$dir/$last/$last-Regular.ttf", 'different length')
     $blocked = [IO.File]::Open("$dir/$last/$last-Regular.ttf", 'Open', 'Read', 'None')
     try {
         Assert-Fails { Invoke-FontHook install } 'Copy'
