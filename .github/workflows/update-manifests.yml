@@ -33,6 +33,10 @@ jobs:
           SCOOP: ${{ runner.temp }}/scoop
         run: ./.scoop/bin/checkver.ps1 -App '*' -Dir ./bucket -Update -ThrowError
 
+      - name: Check generated font hooks and release pins
+        shell: pwsh
+        run: ./bin/generate-font-manifests.ps1 -Check
+
       - name: Publish changed manifests
         shell: bash
         run: |

@@ -1,0 +1,23 @@
+name: Test fonts
+
+on: [push, pull_request]
+
+permissions:
+  contents: read
+
+jobs:
+  fonts:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Check generated manifests
+        shell: pwsh
+        run: ./bin/generate-font-manifests.ps1 -Check
+      - name: Test font lifecycle (PowerShell 7)
+        shell: pwsh
+        run: ./tests/fonts.ps1
+      - name: Test font lifecycle (Windows PowerShell)
+        shell: powershell
+        run: ./tests/fonts.ps1

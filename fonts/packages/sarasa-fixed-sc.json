@@ -1,0 +1,8 @@
+{
+    "description": "Sarasa Fixed SC, the hinted Simplified Chinese fixed-width TTF family.",
+    "homepage": "https://github.com/be5invis/Sarasa-Gothic",
+    "license": "OFL-1.1",
+    "assets": [
+        { "directory": "SarasaFixedSC", "archive": "SarasaFixedSC-TTF-$version.7z" }
+    ]
+}

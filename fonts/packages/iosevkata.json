@@ -1,0 +1,9 @@
+{
+    "description": "Iosevkata programming font and its matching Nerd Font symbols.",
+    "homepage": "https://github.com/ningw42/Iosevkata",
+    "license": "OFL-1.1",
+    "assets": [
+        { "directory": "Iosevkata", "archive": "Iosevkata-v$version.zip" },
+        { "directory": "IosevkataSymbolsNerdFont", "archive": "IosevkataSymbolsNerdFont-v$version.zip" }
+    ]
+}
