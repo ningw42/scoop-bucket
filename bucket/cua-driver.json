@@ -1,18 +1,18 @@
 {
-    "version": "0.86.0",
+    "version": "0.87.0",
     "description": "Native desktop automation driver for AI agents, with a CLI and stdio MCP server.",
     "homepage": "https://cua.ai/docs/cua-driver",
     "license": "MIT",
     "architecture": {
         "64bit": {
-            "url": "https://github.com/trycua/cua/releases/download/cua-driver-rs-v0.86.0/cua-driver-rs-0.86.0-windows-x86_64-cli.zip",
-            "hash": "876dbfddc046537d24d56af357d7ea08469d2744a547b7601e955c1c8593f71f",
-            "extract_dir": "cua-driver-rs-0.86.0-windows-x86_64-cli"
+            "url": "https://github.com/trycua/cua/releases/download/cua-driver-rs-v0.87.0/cua-driver-rs-0.87.0-windows-x86_64-cli.zip",
+            "hash": "3318de3886c23a0724a31b163daf24260e8ccce78384299cb0e58ad6ea4bd03b",
+            "extract_dir": "cua-driver-rs-0.87.0-windows-x86_64-cli"
         },
         "arm64": {
-            "url": "https://github.com/trycua/cua/releases/download/cua-driver-rs-v0.86.0/cua-driver-rs-0.86.0-windows-arm64-cli.zip",
-            "hash": "2962647df920309025335be5ce4747005c2b9dff9f36e1a3834b2e82711d2721",
-            "extract_dir": "cua-driver-rs-0.86.0-windows-arm64-cli"
+            "url": "https://github.com/trycua/cua/releases/download/cua-driver-rs-v0.87.0/cua-driver-rs-0.87.0-windows-arm64-cli.zip",
+            "hash": "9f7c5beb86cb3dc838485ddb5a57bfaff46371f30893a62a574a2ca85da69eb0",
+            "extract_dir": "cua-driver-rs-0.87.0-windows-arm64-cli"
         }
     },
     "bin": "cua-driver.exe",
