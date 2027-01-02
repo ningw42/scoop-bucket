@@ -1,5 +1,5 @@
 {
-    "version": "0.4.94",
+    "version": "0.4.95",
     "description": "Daemon and CLI connecting coding agents to the Moshi app (unsigned Windows preview).",
     "homepage": "https://getmoshi.app/docs/install-moshi-hook",
     "license": {
@@ -8,12 +8,12 @@
     },
     "architecture": {
         "64bit": {
-            "url": "https://cdn.getmoshi.app/hook/v0.4.94/moshi-hook_Windows_x86_64.zip",
-            "hash": "b079ab53fcf70fca38cd751752d2db6e2337e5f5e8c373f746aaeafc8cb15e9f"
+            "url": "https://cdn.getmoshi.app/hook/v0.4.95/moshi-hook_Windows_x86_64.zip",
+            "hash": "9ad44eb5062b9525b79fbdbedf118cbe56793528fd8271cd36b6d873e8462e10"
         },
         "arm64": {
-            "url": "https://cdn.getmoshi.app/hook/v0.4.94/moshi-hook_Windows_arm64.zip",
-            "hash": "d1fb27d90b51ca322744e799936625df2e4612221f0fcfebb75b7c4d6eec224b"
+            "url": "https://cdn.getmoshi.app/hook/v0.4.95/moshi-hook_Windows_arm64.zip",
+            "hash": "3159379ca979fda2cac7d738ee84ab63f1027cb8a4e07558565279f7a70a34d2"
         }
     },
     "bin": [
